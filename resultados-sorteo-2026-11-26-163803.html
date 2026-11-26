@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resultados del sorteo</title>
+    
+    <style>
+        :root { --navy: #001f60; --blue: #0056b3; --red: #d61f2c; --ink: #0d1a3a; --soft: #4a5878; --muted: #7a879f; --line: #dfe5ef; --mist: #f3f6fb; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--mist); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        .wrap { width: min(100% - 2rem, 56rem); margin: 2rem auto 3rem; }
+        header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+        .eyebrow { margin: 0; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+        h1 { margin: .125rem 0 .25rem; font-size: 2rem; line-height: 1.1; color: var(--navy); }
+        .meta { margin: 0; color: var(--soft); }
+        .tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; padding: .75rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+        .tools input[type="search"] { flex: 1; min-width: 12rem; height: 2.5rem; padding: 0 .75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--mist); font: inherit; }
+        .tools label { display: inline-flex; align-items: center; gap: .375rem; font-size: .875rem; font-weight: 600; color: var(--soft); cursor: pointer; }
+        .tools select { height: 2.5rem; padding: 0 .5rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit; }
+        .btn { display: inline-flex; align-items: center; height: 2.5rem; padding: 0 1rem; border: 0; border-radius: 10px; background: var(--navy); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+        .btn:hover { background: var(--blue); }
+        .btn.is-ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+        table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+        th { padding: .625rem 1rem; background: var(--navy); color: #fff; text-align: left; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+        td { padding: .5rem 1rem; border-top: 1px solid var(--line); }
+        td.num { width: 7rem; font-size: 1.125rem; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+        td.prize-num { width: 6rem; font-weight: 700; color: var(--red); font-variant-numeric: tabular-nums; }
+        td.turn { width: 5rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+        tr.is-blank td { color: var(--muted); }
+        tr.is-blank td.prize-num { color: var(--muted); }
+        tbody tr:nth-child(even) { background: #fafbfd; }
+        .empty { padding: 3rem 1rem; text-align: center; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+        .count { margin: .75rem 0 0; font-size: .8125rem; color: var(--muted); }
+        @media print {
+            body { background: #fff; font-size: 12px; }
+            .wrap { width: 100%; margin: 0; }
+            .tools, .no-print { display: none !important; }
+            th { background: #eee; color: #000; }
+            tr { break-inside: avoid; }
+        }
+        @media (max-width: 560px) {
+            td, th { padding: .5rem .625rem; }
+            td.turn, th.turn { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <div>
+                <p class="eyebrow">Rifa de regalos</p>
+                <h1>Resultados del sorteo</h1>
+                <p class="meta">
+                    3 de 400 números sorteados ·
+                    1 con regalo ·
+                    Generado el 26 de noviembre de 2026, 16:38
+                </p>
+            </div>
+                    </header>
+
+                    <div class="tools">
+                <input type="search" id="q" placeholder="Buscar número o regalo…" aria-label="Buscar número o regalo">
+                <label>Ordenar
+                    <select id="sort" aria-label="Ordenar por">
+                        <option value="num">Por número de persona</option>
+                        <option value="turn">Por turno</option>
+                        <option value="prize">Por número de premio</option>
+                    </select>
+                </label>
+                <label><input type="checkbox" id="hide-blank"> Ocultar "Sin regalo"</label>
+            </div>
+
+            <table>
+                <thead>
+                    <tr><th scope="col">Persona</th><th scope="col">Premio</th><th scope="col">Regalo</th><th scope="col" class="turn">Turno</th></tr>
+                </thead>
+                <tbody id="rows">
+                                            <tr class="is-blank"
+                            data-num="268" data-turn="2" data-prize="101">
+                            <td class="num">268</td>
+                            <td class="prize-num">#101</td>
+                            <td>Sin regalo</td>
+                            <td class="turn">2</td>
+                        </tr>
+                                            <tr class=""
+                            data-num="296" data-turn="3" data-prize="130">
+                            <td class="num">296</td>
+                            <td class="prize-num">#130</td>
+                            <td>Limpiador de vapor</td>
+                            <td class="turn">3</td>
+                        </tr>
+                                            <tr class="is-blank"
+                            data-num="392" data-turn="1" data-prize="226">
+                            <td class="num">392</td>
+                            <td class="prize-num">#226</td>
+                            <td>Sin regalo</td>
+                            <td class="turn">1</td>
+                        </tr>
+                                    </tbody>
+            </table>
+            <p class="count" id="count"></p>
+
+            <script>
+                (() => {
+                    const tbody = document.getElementById('rows');
+                    const rows = [...tbody.rows];
+                    const q = document.getElementById('q');
+                    const sort = document.getElementById('sort');
+                    const hideBlank = document.getElementById('hide-blank');
+                    const count = document.getElementById('count');
+
+                    function update() {
+                        const term = q.value.trim().toLowerCase();
+                        const key = sort.value;
+                        rows.sort((a, b) => a.dataset[key] - b.dataset[key]).forEach((row) => tbody.appendChild(row));
+                        let shown = 0;
+                        rows.forEach((row) => {
+                            const match = term === '' || row.dataset.num === term || row.dataset.prize === term
+                                || row.cells[2].textContent.toLowerCase().includes(term);
+                            row.hidden = !match || (hideBlank.checked && row.classList.contains('is-blank'));
+                            if (!row.hidden) shown++;
+                        });
+                        count.textContent = `Mostrando ${shown} de ${rows.length}`;
+                    }
+
+                    [q, sort, hideBlank].forEach((el) => el.addEventListener('input', update));
+                    update();
+                })();
+            </script>
+            </div>
+</body>
+</html>
